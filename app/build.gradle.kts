@@ -12,8 +12,9 @@ android {
         applicationId = "fr.rom.tickets"
         minSdk = 26
         targetSdk = 35
-        versionCode = 1
-        versionName = "1.0"
+        val run = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+        versionCode = run
+        versionName = "1.0.$run"
     }
 
     // Signature fixe : chaque nouvelle version s'installe par-dessus l'ancienne
