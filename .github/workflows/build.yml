@@ -5,6 +5,9 @@ on:
     branches: [main]
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -21,9 +24,19 @@ jobs:
           gradle-version: "8.11.1"
 
       - name: Compiler
-        run: gradle assembleRelease --no-daemon
+        run: |
+          gradle assembleRelease --no-daemon
+          cp app/build/outputs/apk/release/*.apk Note.apk
 
       - uses: actions/upload-artifact@v4
         with:
           name: Note-apk
-          path: app/build/outputs/apk/release/*.apk
+          path: Note.apk
+
+      - name: Publier la release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.${{ github.run_number }}
+          name: Noté 1.0.${{ github.run_number }}
+          files: Note.apk
+          make_latest: true
